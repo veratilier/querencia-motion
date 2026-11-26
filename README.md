@@ -2,7 +2,36 @@
 
 两件可交互的 Three.js 动效。手机和电脑浏览器都可以直接打开。
 
-- [月相](https://veratilier.github.io/querencia-motion/) 会围绕星球缓慢移动，左右拖动可以转动月相。
-- [翻书](https://veratilier.github.io/querencia-motion/book/) 会先掀开封面。轻点翻动书页，或往左、往右滑动来选择翻页方向。
+| 分类 | 在线演示 | 可修改的源码 |
+| --- | --- | --- |
+| 月相 · Moon | [看月相，拖动轨道](https://veratilier.github.io/querencia-motion/moon/) | [月相源码](src/moon/) |
+| 翻书 · Book | [打开书，点按或滑动翻页](https://veratilier.github.io/querencia-motion/book/) | [翻书源码](src/book/) |
 
 每个页面都是独立的 HTML 文件，保存后可以离线打开。Three.js 的许可见 [THREE-LICENSE.txt](THREE-LICENSE.txt)。
+
+## 嵌入自己的页面
+
+把下面的 HTML 放进要展示动效的位置，保留需要的那一行即可。画布会根据容器尺寸重新布局。示例使用透明底，可以透出父页面的颜色或壁纸。移除 `?background=transparent` 就使用演示自带的深浅底色。
+
+```html
+<iframe title="月相" src="https://veratilier.github.io/querencia-motion/moon/?background=transparent"
+        style="display:block; width:100%; height:360px; border:0"></iframe>
+<iframe title="翻书" src="https://veratilier.github.io/querencia-motion/book/?background=transparent"
+        style="display:block; width:100%; height:500px; border:0"></iframe>
+```
+
+React / Vue 项目也可以把生成的两个 HTML 放进自己的静态资源目录，例如 `public/motion/moon.html` 和 `public/motion/book.html`，再用本域名下的 `/motion/moon.html` 或 `/motion/book.html` 作为 iframe 的 src。这样可以固定自己发布的版本，不依赖外部演示地址。
+
+## 修改动效
+
+Fork 或下载仓库，修改 `src/` 里的文件，在仓库根目录执行 `npm ci`、`npm run build`。生成的 `moon/index.html`（月相）和 `book/index.html`（翻书）可直接打开或部署到静态站点。发布成品时无需安装 Node.js。
+
+| 想改什么 | 从哪里改 |
+| --- | --- |
+| 月相大小、数量、轨迹、自动转速 | [月相场景](src/moon/scene.js) 中的 `disc`、`count`、`orbitPoints`、`orbitPeriodMs` |
+| 拖动方向、灵敏度 | [月相手势](src/moon/interaction.js) |
+| 纸色、横线、绘制自己的正文 | [书页绘制](src/book/interaction.js) 开头的 `paper` 和 `ink` |
+| 书脊、封套、纸张弯曲 | [立体书本](src/book/book.js)；无 WebGL 时的外观见 [Canvas 回退](src/book/paperCanvas.js) |
+| 开本、快速翻页的时长 | [翻页编排](src/book/turn.js) 中的 `length` 和各段时序 |
+| 留白、背景、画布尺寸 | [月相页面](src/moon/page.html) 和 [书本页面](src/book/page.html) 的 CSS |
+
