@@ -5,7 +5,7 @@ const license = await readFile('THREE-LICENSE.txt', 'utf8');
 const transparent = "if (new URLSearchParams(location.search).get('background') === 'transparent') document.documentElement.dataset.transparent = '';";
 
 async function bundle(entryPoint, target) {
-  const result = await build({entryPoints:[entryPoint], bundle:true, minify:true, platform:'browser', target, write:false});
+  const result = await build({entryPoints:[entryPoint], bundle:true, minify:true, platform:'browser', loader:{'.webp':'dataurl'}, target, write:false});
   return result.outputFiles[0].text;
 }
 async function page(name, output, engine, others) {
@@ -19,3 +19,5 @@ await mkdir('moon',{recursive:true});
 await mkdir('book',{recursive:true});
 await page('moon', 'moon/index.html', await bundle('src/moon/scene.js', 'safari17'), ['interaction.js']);
 await page('book', 'book/index.html', await bundle('src/book/book.js', 'esnext'), ['turn.js','interaction.js']);
+await mkdir('record-player',{recursive:true});
+await page('record-player', 'record-player/index.html', await bundle('src/record-player/player.js', 'safari17'), []);

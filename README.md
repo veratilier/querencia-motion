@@ -1,11 +1,12 @@
 # Querencia Motion
 
-两件可交互的 Three.js 动效。手机和电脑浏览器都可以直接打开。
+[打开 Querencia Motion](https://veratilier.github.io/querencia-motion/)，在手机或电脑上选择一个动效。
 
 | 分类 | 在线演示 | 可修改的源码 |
 | --- | --- | --- |
 | 月相 · Moon | [看月相，拖动轨道](https://veratilier.github.io/querencia-motion/moon/) | [月相源码](src/moon/) |
 | 翻书 · Book | [打开书，点按或滑动翻页](https://veratilier.github.io/querencia-motion/book/) | [翻书源码](src/book/) |
+| 唱片机 · Record player | [转动唱片、拖动唱针、滑动封套换片](https://veratilier.github.io/querencia-motion/record-player/) | [唱片机源码](src/record-player/) |
 
 每个页面都是独立的 HTML 文件，保存后可以离线打开。Three.js 的许可见 [THREE-LICENSE.txt](THREE-LICENSE.txt)。
 
@@ -18,13 +19,15 @@
         style="display:block; width:100%; height:360px; border:0"></iframe>
 <iframe title="翻书" src="https://veratilier.github.io/querencia-motion/book/?background=transparent"
         style="display:block; width:100%; height:500px; border:0"></iframe>
+<iframe title="唱片机" src="https://veratilier.github.io/querencia-motion/record-player/?background=transparent"
+        style="display:block; width:100%; height:460px; border:0"></iframe>
 ```
 
-React / Vue 项目也可以把生成的两个 HTML 放进自己的静态资源目录，例如 `public/motion/moon.html` 和 `public/motion/book.html`，再用本域名下的 `/motion/moon.html` 或 `/motion/book.html` 作为 iframe 的 src。这样可以固定自己发布的版本，不依赖外部演示地址。
+React / Vue 项目可以把需要的 HTML 放进自己的静态资源目录。例如将唱片机存为 `public/motion/record-player.html`，再把 iframe 的 src 指向 `/motion/record-player.html`。
 
 ## 修改动效
 
-Fork 或下载仓库，修改 `src/` 里的文件，在仓库根目录执行 `npm ci`、`npm run build`。生成的 `moon/index.html`（月相）和 `book/index.html`（翻书）可直接打开或部署到静态站点。发布成品时无需安装 Node.js。
+Fork 或下载仓库，修改 `src/` 里的文件，在仓库根目录执行 `npm ci`、`npm run build`。生成的 `moon/index.html`（月相）、`book/index.html`（翻书）和 `record-player/index.html`（唱片机）可直接打开或部署到静态站点。发布成品时无需安装 Node.js。
 
 | 想改什么 | 从哪里改 |
 | --- | --- |
@@ -34,8 +37,5 @@ Fork 或下载仓库，修改 `src/` 里的文件，在仓库根目录执行 `np
 | 书脊、封套、纸张弯曲 | [立体书本](src/book/book.js)；无 WebGL 时的外观见 [Canvas 回退](src/book/paperCanvas.js) |
 | 开本、快速翻页的时长 | [翻页编排](src/book/turn.js) 中的 `length` 和各段时序 |
 | 留白、背景、画布尺寸 | [月相页面](src/moon/page.html) 和 [书本页面](src/book/page.html) 的 CSS |
-
-
-## 原生动效源码
-
-[健康唱片机 · SwiftUI 源码、素材和示例](src/record-player/)
+| 唱片机封套、唱针、示例数据 | [页面与材质](src/record-player/page.html)、[唱针绘制](src/record-player/arm.js)、[演示数据](src/record-player/albums.js) |
+| 唱片播放、拖动和换片 | [唱片交互](src/record-player/player.js) |
