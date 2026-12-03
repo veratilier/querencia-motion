@@ -35,3 +35,7 @@ Fork 或下载仓库，修改 `src/` 里的文件，在仓库根目录执行 `np
 | 开本、快速翻页的时长 | [翻页编排](src/book/turn.js) 中的 `length` 和各段时序 |
 | 留白、背景、画布尺寸 | [月相页面](src/moon/page.html) 和 [书本页面](src/book/page.html) 的 CSS |
 
+
+## 原生动效源码
+
+[健康唱片机 · SwiftUI 源码、素材和示例](src/record-player/)
