@@ -50,7 +50,8 @@ export function excerpts(work) {
   const segmenter = new Intl.Segmenter(work.language || 'zh', {granularity:'sentence'});
   return [...new Set(work.paragraphs.flatMap(p => p.split('\n').flatMap(line =>
     [...segmenter.segment(line)].map(part => part.segment.trim())))
-    .filter(s => s.length >= 8 && s.length <= (work.language === 'en' ? 280 : 140)))];
+    .filter(s => s.length >= 8 && s.length <= (work.language === 'en' ? 280 : 140))
+    .filter(s => work.language !== 'en' || (s.split(/\s+/).length >= 5 && /[a-z]/.test(s))))];
 }
 
 export async function findImages(words, signal) {
@@ -127,9 +128,16 @@ export async function searchWorks(query, provider='all', signal) {
   if(!query||query.length>80)throw new Error('请输入 1 到 80 个字符。');
   const ids=provider==='all'?Object.keys(providers):[provider];
   const results=await Promise.allSettled(ids.map(async id=>{
-    const hits=id==='anthology'?await searchAnthology(query,signal):id==='ebooks'?await searchEditions(query,signal):
-      await searchWiki(id+'.wikisource.org',query,signal);
-    return hits.map(hit=>({...hit,provider:id}));
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    if (signal?.aborted) cancel();
+    else signal?.addEventListener('abort', cancel, {once:true});
+    const timer = setTimeout(cancel, 10000);
+    try {
+      const hits=id==='anthology'?await searchAnthology(query,controller.signal):id==='ebooks'?await searchEditions(query,controller.signal):
+        await searchWiki(id+'.wikisource.org',query,controller.signal);
+      return hits.map(hit=>({...hit,provider:id}));
+    } finally { clearTimeout(timer); signal?.removeEventListener('abort', cancel); }
   }));
   const failed=ids.filter((_,i)=>results[i].status==='rejected');
   if(failed.length===ids.length)throw new Error('所选书库暂时无法访问，请重试。');
