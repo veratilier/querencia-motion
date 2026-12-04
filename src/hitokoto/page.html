@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hitokoto · Querencia Motion</title>
+<!-- LICENSE -->
+<style>
+:root{color-scheme:light dark;--bg:#f5f3ed;--paper:#fffcf6;--ink:#2e2a25;--muted:#716b61;--line:#89807455;--w:min(72vw,440px);--h:min(calc(var(--w) * 1.79),calc(100svh - 132px))}
+@media(prefers-color-scheme:dark){:root{--bg:#191917;--paper:#292823;--ink:#ece8de;--muted:#b3ada0;--line:#cbbfa53d}}
+:root[data-transparent],:root[data-transparent] body{background:transparent}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px Georgia,'Songti SC','Noto Serif CJK SC',serif}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center}header,footer{display:flex;align-items:center;justify-content:space-between;width:min(90%,680px);margin:0 auto}
+h1{font-size:25px;font-weight:400;letter-spacing:-.04em;margin:10px 0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;min-height:40px}button:disabled{opacity:.45}button:focus-visible,a:focus-visible{outline:2px solid currentColor}
+.find{padding:0 14px;border:1px solid var(--line);border-radius:30px;font:14px system-ui}
+.track{display:flex;align-items:center;gap:36px;padding:15px calc((100% - var(--w))/2);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.item{position:relative;flex:0 0 var(--w);scroll-snap-align:center;scroll-snap-stop:always}
+.date{white-space:pre;text-align:center;position:absolute;right:100%;width:36px;top:50%;transform:translateY(-50%);font:10px/1.4 ui-monospace,monospace;color:var(--muted)}
+.card{height:var(--h);min-height:220px;border-radius:3px;overflow:hidden;background:var(--paper);box-shadow:0 4px 12px #0002;display:flex;flex-direction:column;will-change:transform}
+.cover{width:100%;height:min(calc(var(--w) * .5625),36%);object-fit:cover}.reading{padding:clamp(14px,4vw,24px);overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+blockquote{font-size:clamp(17px,2vw,22px);line-height:1.75;margin:0;white-space:pre-line}.source{margin:auto 0 0;text-align:center;font-size:14px}.meta{font:11px/1.6 system-ui;color:var(--muted)}
+a{color:inherit;text-underline-offset:3px}.actions{margin:0 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between}.actions button,footer{font:13px system-ui;color:var(--muted)}footer button{font-size:20px;width:44px}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;width:min(440px,92vw);max-height:84svh;overflow:auto;padding:20px;font:14px/1.55 system-ui}dialog::backdrop{background:#10101066}
+dialog h2{font:24px Georgia,serif;margin:0}dialog header{width:100%}form{display:grid;gap:10px}label{display:grid;gap:4px}input,select,textarea{border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:9px;width:100%}.choices{display:grid;gap:6px}.choices button{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.go{background:var(--ink);color:var(--paper);border-radius:6px;padding:0 12px}.row{display:flex;gap:10px;flex-wrap:wrap}.notice{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.grid img{width:100%;height:60px;object-fit:cover}.grid button[aria-pressed=true]{outline:2px solid var(--ink)}[hidden]{display:none!important}
+</style>
+<main><header><h1>Hitokoto</h1><button class="find" id="find">寻句</button></header>
+<section class="track" aria-label="每日摘句" tabindex="0"></section>
+<footer><button id="prev" aria-label="上一张">←</button><span id="position"></span><button id="next" aria-label="下一张">→</button></footer></main>
+<dialog id="finder"><header><h2>寻句</h2><button data-close aria-label="关闭">✕</button></header>
+<form id="search"><label>来源<select id="provider"></select></label><label>分类<select id="genre"></select></label><label>作品、作者或关键词<input id="query" required maxlength="80"></label>
+<label>配图关键词<input id="imageQuery" required maxlength="80"></label><div class="row"><button class="go">搜索原文</button><button type="button" id="discover">替我找一句</button></div></form>
+<p class="notice" id="status" role="status"></p><div id="results" class="choices"></div>
+<section id="selection" hidden><p><a id="origin" target="_blank" rel="noopener">查看原文 ↗</a></p><label>摘取原句<textarea id="sentence" rows="3"></textarea></label><p>配图</p><div id="images" class="grid"></div><p><button class="go" id="collect">加入卡片</button></p></section></dialog>
+<dialog id="notes"><header><h2>笔记</h2><button data-close aria-label="关闭">✕</button></header><form id="noteForm"><textarea id="note" aria-label="我的笔记" rows="5"></textarea><button class="go">保存笔记</button></form></dialog>
+<!-- SCRIPTS -->
+</html>
