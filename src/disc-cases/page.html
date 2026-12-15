@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>光盘盒 · Querencia Motion</title>
+<!-- LICENSE -->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:#252629;--muted:#68696f;--paper:#fbfaf6}
+@media(prefers-color-scheme:dark){:root{--ink:#eeeef2;--muted:#aaaab4;--paper:#151514}}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:var(--paper);color:var(--ink)}
+.spn{position:relative;width:min(100vw,78vh,800px);width:min(100vw,78svh,800px);margin:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;text-align:center;padding:24px 0}
+.spn header{font:12px Georgia,'Times New Roman',serif;letter-spacing:.34em;text-indent:.34em}
+.spn header svg{display:block;margin:0 auto 7px}
+#cases{position:relative;width:100%;aspect-ratio:6/5;touch-action:pan-y pinch-zoom;cursor:grab;outline:none;isolation:isolate;overflow:hidden}
+#cases:active{cursor:grabbing}
+#cases canvas,.fallback{display:block;width:100%;height:100%;pointer-events:none;filter:drop-shadow(1px 2px 2px #14141e38) drop-shadow(3px 9px 8px #19181e23)}
+.caption{display:flex;align-items:center;justify-content:space-between;width:92%;max-width:490px;margin:0 auto;gap:4px}
+.spn button{font:inherit;border:0;padding:0;color:inherit;background:none;cursor:pointer;touch-action:manipulation}
+.spn button:disabled{opacity:.18;cursor:default}
+.spn button:focus-visible{outline:1px solid;border-radius:8px}
+.arrow{width:44px;height:44px;flex-shrink:0}
+.arrow svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#toggle{flex:1;overflow:hidden;min-width:0;display:flex;flex-direction:column;gap:9px;align-items:center}
+#counter{font:11px ui-monospace,monospace;letter-spacing:.16em;color:var(--muted)}
+#title{font:italic clamp(16px,5.1vw,26px)/1.4 Georgia,'Times New Roman',serif;display:block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 .18em}
+#hint{margin:16px 0 0;color:var(--muted);font:12px system-ui,sans-serif;letter-spacing:.1em}
+.fallback{position:absolute;inset:0;overflow:hidden}
+.fallback .box{position:absolute;left:50%;top:50%;width:41.39%;height:43.67%;margin:-18.195% 0 0 -20.695%;transform-style:preserve-3d}
+.fallback .face,.fallback .lid{position:absolute;inset:0;background-size:100% 100%;border-radius:2%;box-shadow:0 1px 1px #0007,0 0 0 1px #888}
+.fallback .lid{left:10.4%;width:88.6%;transform-origin:left center}
+@media(max-height:560px){#toggle{gap:3px}#title{font-size:16px}.caption{width:100%}}
+
+html[data-transparent] body{background:transparent}
+#back{position:absolute;top:26px;left:5%;height:44px;min-width:44px;font:14px system-ui;z-index:1}
+#back svg{width:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media(max-height:680px){
+ .spn{padding:0;width:min(100vw,calc(100svh - 60px))}
+ .spn header,#hint{display:none}
+ #back{top:0;left:0}
+}
+@media(max-width:410px){.caption{width:100%}}
+.fallback .rack{position:absolute;left:3.6%;top:67%;width:92.8%;height:7%;border:1px solid #888;border-radius:4px;
+ background:repeating-linear-gradient(90deg,#36353b 0 2%,#56545c 2% 2.4%);box-shadow:0 1px #ccc,0 3px #191a20,0 6px #71717a}
+.fallback .rack:before,.fallback .rack:after{content:"";position:absolute;bottom:2px;width:2%;height:160%;background:linear-gradient(90deg,#56575c,#f9fafb,#5b5b61)}
+.fallback .rack:before{left:0}.fallback .rack:after{right:0}
+</style>
+</head>
+<body>
+<main class="spn" id="collection">
+  <button type="button" id="back" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3 6 10l7 7"/></svg>歌单架</button>
+  <header aria-label="Querencia SPN">
+    <svg viewBox="-70 -24 140 48" width="105" height="36" fill="currentColor" aria-hidden="true">
+      <path id="wing" d="M-18 -4Q-25 -15 -62 -15Q-51 -7 -33 -7Q-48 -7 -56 -10Q-48 -3 -30 -3Q-41 -2 -48 -4Q-40 2 -27 1Q-34 3 -41 2Q-35 6 -24 5Q-30 7 -34 7Q-27 12 -17 7Z"/>
+      <use href="#wing" transform="scale(-1 1)"/>
+      <g fill="none" stroke="currentColor"><circle r="18"/><circle r="15.5" stroke-width=".5"/>
+      <path d="M0 -13L7.64 10.5L-12.36 -4H12.36L-7.64 10.5Z"/></g>
+    </svg>
+    <div>QUERENCIA</div>
+  </header>
+  <div id="cases" role="group" aria-label="左右滑动选择歌单或光盘，点按进入或开合"></div>
+  <div class="caption">
+    <button type="button" class="arrow" id="prev" aria-label="上一张"><svg viewBox="0 0 20 20"><path d="M12.5 3.5 6 10l6.5 6.5"/></svg></button>
+    <button type="button" id="toggle" aria-expanded="false" aria-controls="cases">
+      <span id="counter"></span>
+      <span id="title" aria-live="polite"></span>
+    </button>
+    <button type="button" class="arrow" id="next" aria-label="下一张"><svg viewBox="0 0 20 20"><path d="M7.5 3.5 14 10l-6.5 6.5"/></svg></button>
+  </div>
+  <p id="hint">左右滑动选盘　·　轻点开盒</p>
+</main>
+<!-- SCRIPTS -->
+</body>
+</html>

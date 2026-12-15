@@ -21,6 +21,8 @@ await page('moon', 'moon/index.html', await bundle('src/moon/scene.js', 'safari1
 await page('book', 'book/index.html', await bundle('src/book/book.js', 'esnext'), ['turn.js','interaction.js']);
 await mkdir('record-player',{recursive:true});
 await page('record-player', 'record-player/index.html', await bundle('src/record-player/player.js', 'safari17'), []);
+await mkdir('disc-cases',{recursive:true});
+await page('disc-cases', 'disc-cases/index.html', await bundle('src/disc-cases/cases.js', 'safari17'), []);
 await mkdir('hitokoto',{recursive:true});
 const hitokotoLicense = await readFile('src/hitokoto/LICENSE','utf8');
 await page('hitokoto', 'hitokoto/index.html', await bundle('src/hitokoto/carousel.js','safari17'), [], hitokotoLicense);
