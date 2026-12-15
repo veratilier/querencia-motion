@@ -26,3 +26,5 @@ await page('disc-cases', 'disc-cases/index.html', await bundle('src/disc-cases/c
 await mkdir('hitokoto',{recursive:true});
 const hitokotoLicense = await readFile('src/hitokoto/LICENSE','utf8');
 await page('hitokoto', 'hitokoto/index.html', await bundle('src/hitokoto/carousel.js','safari17'), [], hitokotoLicense);
+await mkdir('vault-wings',{recursive:true});
+await page('vault-wings', 'vault-wings/index.html', await bundle('src/vault-wings/interaction.js','safari17'), [], 'Vault Wings · Querencia Motion');

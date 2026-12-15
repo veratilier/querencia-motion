@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vault Wings · Querencia Motion</title>
+<!-- LICENSE -->
+<style>
+:root{color-scheme:light dark;--paper:#fbfaf6}
+@media(prefers-color-scheme:dark){:root{--paper:#151514}}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:var(--paper)}
+:root[data-transparent],:root[data-transparent] body{background:transparent}
+main{position:relative;width:min(100vw,72.56vh);width:min(100vw,72.56svh);aspect-ratio:402/554;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+main:active{cursor:grabbing}
+main:focus-visible{outline:1px dotted currentColor;outline-offset:-2px}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+</head>
+<body>
+<main tabindex="0" aria-label="羽翼。左右滑动切换，按住上下拖动拨动羽毛，空格暂停或继续。">
+  <canvas aria-hidden="true"></canvas>
+</main>
+<!-- SCRIPTS -->
+</body>
+</html>
